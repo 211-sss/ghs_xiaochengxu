@@ -1,0 +1,27 @@
+<!--index.wxml-->
+<scroll-view class="scrollarea" scroll-y type="list">
+    <view class="container">
+  <view class="user-info">
+    <!-- 显示用户头像 -->
+    <button wx:if="{{!hasUserInfo}}" class="avatar-button" open-type="chooseAvatar" bindchooseavatar="onChooseAvatar">
+      <image class="avatar" src="{{avatarUrl || '/images/default-avatar.png'}}"></image>
+    </button>
+    <image wx:else class="avatar" src="{{avatarUrl}}" bindtap="chooseAvatar"></image>
+    
+    <!-- 显示用户昵称 -->
+    <view class="nickname-container">
+      <text wx:if="{{!hasUserInfo}}" class="nickname-placeholder">{{nickName}}</text>
+      <text wx:else class="nickname">{{nickName}}</text>
+    </view>
+  </view>
+  
+  <view class="hello-text">Hello World</view>
+
+  <!-- 获取用户信息按钮 -->
+  <button class="get-info-btn" bindtap="getUserInfo">
+    {{hasUserInfo ? '更新用户信息' : '点击获取头像和昵称'}}
+  </button>
+  
+</view>
+    
+</scroll-view>
